@@ -1,23 +1,16 @@
+
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>budgetanalyzer/orchestration//renovate-presets/default"],
+  "extends": [
+    "github>budgetanalyzer/orchestration//renovate-presets/default"
+  ],
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 6am on monday"]
+    "schedule": [
+      "before 6am on monday"
+    ]
   },
   "packageRules": [
-    {
-      "description": "Group all React packages",
-      "matchManagers": ["npm"],
-      "matchPackageNames": ["react", "react-dom"],
-      "groupName": "React packages"
-    },
-    {
-      "description": "Group all Vitest packages",
-      "matchManagers": ["npm"],
-      "matchPackageNames": ["vitest", "@vitest/**"],
-      "groupName": "Vitest packages"
-    },
     {
       "description": "Batch routine npm updates",
       "matchManagers": ["npm"],
@@ -25,11 +18,51 @@
       "groupName": "npm non-major dependencies"
     },
     {
+      "description": "Group all React packages",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "react",
+        "react-dom"
+      ],
+      "groupName": "React packages"
+    },
+    {
+      "description": "Group all Vitest packages",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "vitest",
+        "@vitest/**"
+      ],
+      "groupName": "Vitest packages"
+    },
+    {
+      "description": "Group TanStack ecosystem migrations",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "@tanstack/**"
+      ],
+      "matchUpdateTypes": ["major"],
+      "groupName": "TanStack major upgrades"
+    },
+    {
+      "description": "Group testing infrastructure migrations",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "@testing-library/**",
+        "jsdom",
+        "msw",
+        "@playwright/test"
+      ],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Testing ecosystem major upgrades"
+    },
+    {
       "description": "Group ESLint ecosystem migrations",
       "matchManagers": ["npm"],
       "matchPackageNames": [
         "/^eslint/",
-        "/^@eslint/",
+        "@eslint/**",
+        "@typescript-eslint/**",
         "typescript-eslint",
         "eslint-config-prettier"
       ],
@@ -37,11 +70,11 @@
       "groupName": "ESLint major upgrades"
     },
     {
-      "description": "Group Vite ecosystem migrations",
+      "description": "Group Vite and Vitest ecosystem migrations",
       "matchManagers": ["npm"],
       "matchPackageNames": [
         "vite",
-        "@vitejs/plugin-react",
+        "@vitejs/**",
         "vitest",
         "@vitest/**"
       ],
@@ -53,9 +86,7 @@
       "matchManagers": ["npm"],
       "matchPackageNames": [
         "tailwindcss",
-        "tailwind-merge",
-        "autoprefixer",
-        "postcss"
+        "tailwind-merge"
       ],
       "matchUpdateTypes": ["major"],
       "groupName": "Tailwind major upgrades"
