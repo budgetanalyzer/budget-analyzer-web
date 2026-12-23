@@ -22,11 +22,11 @@
       "groupName": "React packages"
     },
     {
-      "description": "Keep Vitest and its integrations on v3; group them together",
+      "description": "Group Vitest packages and allow v5 only",
       "matchManagers": ["npm"],
       "matchPackageNames": ["vitest", "@vitest/**"],
-      "allowedVersions": "<4",
-      "groupName": "Vitest packages"
+      "allowedVersions": ">=5.0.0 <6.0.0",
+      "groupName": "Vitest 5 migration"
     },
     {
       "description": "Group TanStack ecosystem migrations",
@@ -61,7 +61,7 @@
       "groupName": "ESLint major upgrades"
     },
     {
-      "description": "Group Vite ecosystem migrations separately from Vitest",
+      "description": "Group Vite ecosystem migrations",
       "matchManagers": ["npm"],
       "matchPackageNames": ["vite", "@vitejs/**"],
       "matchUpdateTypes": ["major"],
