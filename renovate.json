@@ -25,8 +25,7 @@
       "description": "Group Vitest packages and allow v5 only",
       "matchManagers": ["npm"],
       "matchPackageNames": ["vitest", "@vitest/**"],
-      "allowedVersions": ">=5.0.0 <6.0.0",
-      "groupName": "Vitest 5 migration"
+      "groupName": "Vitest packages"
     },
     {
       "description": "Group TanStack ecosystem migrations",
