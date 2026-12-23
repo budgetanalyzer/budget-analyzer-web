@@ -1,22 +1,66 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>budgetanalyzer/orchestration//renovate-presets/default"],
+  "extends": [
+    "github>budgetanalyzer/orchestration//renovate-presets/default"
+  ],
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 6am on monday"]
   },
   "packageRules": [
     {
-      "description": "Keep React and React DOM on a reviewed compatible release",
+      "description": "Group all React packages",
       "matchManagers": ["npm"],
       "matchPackageNames": ["react", "react-dom"],
       "groupName": "React packages"
     },
     {
-      "description": "Keep the Vitest runner, UI, and coverage provider compatible",
+      "description": "Group all Vitest packages",
       "matchManagers": ["npm"],
       "matchPackageNames": ["vitest", "@vitest/**"],
       "groupName": "Vitest packages"
+    },
+    {
+      "description": "Batch routine npm updates",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "npm non-major dependencies"
+    },
+    {
+      "description": "Group ESLint ecosystem migrations",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "/^eslint/",
+        "/^@eslint/",
+        "typescript-eslint",
+        "eslint-config-prettier"
+      ],
+      "matchUpdateTypes": ["major"],
+      "groupName": "ESLint major upgrades"
+    },
+    {
+      "description": "Group Vite ecosystem migrations",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "vite",
+        "@vitejs/plugin-react",
+        "vitest",
+        "@vitest/**"
+      ],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Vite and Vitest major upgrades"
+    },
+    {
+      "description": "Group Tailwind ecosystem migrations",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "tailwindcss",
+        "tailwind-merge",
+        "autoprefixer",
+        "postcss"
+      ],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Tailwind major upgrades"
     }
   ]
 }
