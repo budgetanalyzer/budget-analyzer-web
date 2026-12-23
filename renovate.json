@@ -22,7 +22,7 @@
       "groupName": "React packages"
     },
     {
-      "description": "Group Vitest packages and allow v5 only",
+      "description": "Group Vitest packages",
       "matchManagers": ["npm"],
       "matchPackageNames": ["vitest", "@vitest/**"],
       "groupName": "Vitest packages"
