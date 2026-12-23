@@ -6,9 +6,7 @@
   ],
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": [
-      "before 6am on monday"
-    ]
+    "schedule": ["before 6am on monday"]
   },
   "packageRules": [
     {
@@ -20,27 +18,20 @@
     {
       "description": "Group all React packages",
       "matchManagers": ["npm"],
-      "matchPackageNames": [
-        "react",
-        "react-dom"
-      ],
+      "matchPackageNames": ["react", "react-dom"],
       "groupName": "React packages"
     },
     {
-      "description": "Group all Vitest packages",
+      "description": "Keep Vitest and its integrations on v3; group them together",
       "matchManagers": ["npm"],
-      "matchPackageNames": [
-        "vitest",
-        "@vitest/**"
-      ],
+      "matchPackageNames": ["vitest", "@vitest/**"],
+      "allowedVersions": "<4",
       "groupName": "Vitest packages"
     },
     {
       "description": "Group TanStack ecosystem migrations",
       "matchManagers": ["npm"],
-      "matchPackageNames": [
-        "@tanstack/**"
-      ],
+      "matchPackageNames": ["@tanstack/**"],
       "matchUpdateTypes": ["major"],
       "groupName": "TanStack major upgrades"
     },
@@ -70,24 +61,16 @@
       "groupName": "ESLint major upgrades"
     },
     {
-      "description": "Group Vite and Vitest ecosystem migrations",
+      "description": "Group Vite ecosystem migrations separately from Vitest",
       "matchManagers": ["npm"],
-      "matchPackageNames": [
-        "vite",
-        "@vitejs/**",
-        "vitest",
-        "@vitest/**"
-      ],
+      "matchPackageNames": ["vite", "@vitejs/**"],
       "matchUpdateTypes": ["major"],
-      "groupName": "Vite and Vitest major upgrades"
+      "groupName": "Vite major upgrades"
     },
     {
       "description": "Group Tailwind ecosystem migrations",
       "matchManagers": ["npm"],
-      "matchPackageNames": [
-        "tailwindcss",
-        "tailwind-merge"
-      ],
+      "matchPackageNames": ["tailwindcss", "tailwind-merge"],
       "matchUpdateTypes": ["major"],
       "groupName": "Tailwind major upgrades"
     }
