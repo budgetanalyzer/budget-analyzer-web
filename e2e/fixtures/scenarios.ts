@@ -36,6 +36,11 @@ export function registerTransactionPageResponses(browserMocks: BrowserMockContro
     url: '/api/v1/views',
     json: [],
   });
+  browserMocks.mockApi({
+    method: 'GET',
+    url: '/api/v1/statement-formats',
+    json: [],
+  });
 }
 
 export function registerDeferredBulkDeleteResponse(
