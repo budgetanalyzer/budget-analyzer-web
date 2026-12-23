@@ -6,7 +6,9 @@
   ],
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 6am on monday"]
+    "schedule": [
+      "before 6am on monday"
+    ]
   },
   "packageRules": [
     {
@@ -16,21 +18,21 @@
       "groupName": "npm non-major dependencies"
     },
     {
-      "description": "Group all React packages",
+      "description": "Group major React upgrades",
       "matchManagers": ["npm"],
-      "matchPackageNames": ["react", "react-dom"],
-      "groupName": "React packages"
-    },
-    {
-      "description": "Group Vitest packages",
-      "matchManagers": ["npm"],
-      "matchPackageNames": ["vitest", "@vitest/**"],
-      "groupName": "Vitest packages"
+      "matchPackageNames": [
+        "react",
+        "react-dom"
+      ],
+      "matchUpdateTypes": ["major"],
+      "groupName": "React major upgrades"
     },
     {
       "description": "Group TanStack ecosystem migrations",
       "matchManagers": ["npm"],
-      "matchPackageNames": ["@tanstack/**"],
+      "matchPackageNames": [
+        "@tanstack/**"
+      ],
       "matchUpdateTypes": ["major"],
       "groupName": "TanStack major upgrades"
     },
@@ -60,16 +62,24 @@
       "groupName": "ESLint major upgrades"
     },
     {
-      "description": "Group Vite ecosystem migrations",
+      "description": "Keep Vite and Vitest toolchain upgrades together",
       "matchManagers": ["npm"],
-      "matchPackageNames": ["vite", "@vitejs/**"],
+      "matchPackageNames": [
+        "vite",
+        "@vitejs/**",
+        "vitest",
+        "@vitest/**"
+      ],
       "matchUpdateTypes": ["major"],
-      "groupName": "Vite major upgrades"
+      "groupName": "Vite and Vitest major upgrades"
     },
     {
       "description": "Group Tailwind ecosystem migrations",
       "matchManagers": ["npm"],
-      "matchPackageNames": ["tailwindcss", "tailwind-merge"],
+      "matchPackageNames": [
+        "tailwindcss",
+        "tailwind-merge"
+      ],
       "matchUpdateTypes": ["major"],
       "groupName": "Tailwind major upgrades"
     }
